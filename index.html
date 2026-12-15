@@ -3,39 +3,45 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOFECorp — Soluciones Operativas y Financieras para Empresas</title>
+  <meta name="description" content="SOFE: pagos, nómina, tesorería y cobranzas para la pequeña y mediana empresa en República Dominicana, en una sola plataforma conectada a tu banco." />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <title>SOFE — Soluciones Operacionales y Financieras para Empresas</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --navy: #0C1E35;
-      --navy-light: #162F50;
-      --blue: #2055A0;
-      --blue-light: #4A78BA;
+      --navy: #0F4C5C;        /* azul petróleo: títulos, fondos oscuros */
+      --navy-light: #176375;
+      --blue: #1B5FA8;        /* azul SOFE: enlaces, gráficos */
+      --blue-light: #4A82C4;
       --blue-pale: #EEF4FB;
-      --accent: #C5A028;
-      --accent-light: #FBF7EC;
-      --accent-dark: #9C7D18;
-      --orange: #B85C00;
+      --accent: #24803A;      /* verde avance: llamados a la acción */
+      --accent-light: #E8F5EC;
+      --accent-dark: #1F6E30;
+      --orange: #B4500B;      /* naranja del logo (texto) */
+      --sun: #F28C28;         /* naranja del logo (decoración) */
       --gray-50:  #f9fafc;
-      --gray-100: #f2f5f9;
-      --gray-200: #e4e9f2;
-      --gray-300: #cdd5e0;
-      --gray-400: #9aaaba;
-      --gray-600: #566475;
-      --gray-800: #2c3a4a;
+      --gray-100: #F4F6F9;
+      --gray-200: #E6EAF0;
+      --gray-300: #D5DBE3;
+      --gray-400: #9AA6B5;
+      --gray-600: #5B6575;
+      --gray-800: #3A4556;
       --white: #ffffff;
-      --text: #0F1A27;
-      --radius: 12px;
-      --shadow-sm: 0 2px 10px rgba(12,30,53,0.07);
-      --shadow: 0 4px 20px rgba(12,30,53,0.10);
-      --shadow-lg: 0 8px 40px rgba(12,30,53,0.14);
+      --text: #1B2430;
+      --radius: 8px;
+      --shadow-sm: 0 2px 10px rgba(15,76,92,0.07);
+      --shadow: 0 4px 20px rgba(15,76,92,0.10);
+      --shadow-lg: 0 8px 40px rgba(15,76,92,0.14);
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
       color: var(--text);
       background: var(--white);
       line-height: 1.65;
@@ -51,13 +57,16 @@
       padding: 0 5%;
       height: 66px;
       border-bottom: 1px solid var(--gray-200);
-      box-shadow: 0 1px 12px rgba(12,30,53,0.07);
+      box-shadow: 0 1px 12px rgba(15,76,92,0.07);
     }
     .nav-logo {
       display: flex; align-items: center; gap: 10px;
       text-decoration: none;
     }
-    .nav-logo-icon { display: flex; align-items: center; }
+    .nav-logo img { height: 40px; width: auto; display: block; }
+    .footer-logo-wrap img { height: 44px; width: auto; display: block; }
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .form-error { display: none; margin-top: 10px; font-size: 13px; color: #9B1C1C; }
     .nav-logo-text { color: var(--navy); font-weight: 800; font-size: 19px; letter-spacing: -0.3px; }
     .nav-logo-text span { color: var(--accent); }
     .nav-links { display: flex; gap: 32px; list-style: none; }
@@ -71,14 +80,14 @@
       background: var(--accent); color: white;
       padding: 9px 22px; border-radius: 7px;
       font-size: 14px; font-weight: 600; text-decoration: none;
-      transition: all 0.2s; box-shadow: 0 2px 8px rgba(197,160,40,0.25);
+      transition: all 0.2s; box-shadow: 0 2px 8px rgba(36,128,58,0.25);
     }
-    .nav-cta:hover { background: var(--accent-dark); box-shadow: 0 4px 14px rgba(197,160,40,0.35); }
+    .nav-cta:hover { background: var(--accent-dark); box-shadow: 0 4px 14px rgba(36,128,58,0.35); }
 
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      background: linear-gradient(160deg, #f0f5ff 0%, #e8f4fb 40%, #f4faf7 100%);
+      background: linear-gradient(160deg, #F4F6F9 0%, #EAF3F5 45%, #F1F8F3 100%);
       display: flex; align-items: center;
       padding: 100px 5% 80px;
       position: relative; overflow: hidden;
@@ -86,17 +95,17 @@
     .hero-blob-1 {
       position: absolute; top: -120px; right: -80px;
       width: 520px; height: 520px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(37,99,200,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(27,95,168,0.07) 0%, transparent 70%);
     }
     .hero-blob-2 {
       position: absolute; bottom: -80px; left: 10%;
       width: 400px; height: 400px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(197,160,40,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(36,128,58,0.07) 0%, transparent 70%);
     }
     .hero-blob-3 {
       position: absolute; top: 30%; right: 42%;
       width: 300px; height: 300px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(232,118,26,0.04) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(242,140,40,0.04) 0%, transparent 70%);
     }
     .hero-inner {
       max-width: 1100px; margin: 0 auto; width: 100%;
@@ -105,7 +114,7 @@
     }
     .hero-badge {
       display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent-light); border: 1px solid rgba(197,160,40,0.25);
+      background: var(--accent-light); border: 1px solid rgba(36,128,58,0.25);
       color: var(--accent-dark); padding: 6px 14px; border-radius: 20px;
       font-size: 12px; font-weight: 700; letter-spacing: 0.4px;
       text-transform: uppercase; margin-bottom: 22px;
@@ -127,9 +136,9 @@
       padding: 14px 28px; border-radius: 8px;
       font-size: 15px; font-weight: 600; text-decoration: none;
       transition: all 0.2s; display: inline-block;
-      box-shadow: 0 4px 14px rgba(197,160,40,0.3);
+      box-shadow: 0 4px 14px rgba(36,128,58,0.3);
     }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(197,160,40,0.38); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(36,128,58,0.38); }
     .btn-secondary {
       background: white; color: var(--navy);
       border: 1.5px solid var(--gray-200);
@@ -187,7 +196,7 @@
       background: linear-gradient(135deg, var(--accent-light), #dff5ec);
       border-radius: 9px; padding: 13px 14px;
       display: flex; justify-content: space-between; align-items: center;
-      border: 1px solid rgba(197,160,40,0.2); margin-top: 4px;
+      border: 1px solid rgba(36,128,58,0.2); margin-top: 4px;
     }
     .total-label { color: var(--accent-dark); font-size: 13px; font-weight: 700; }
     .total-value { color: var(--accent-dark); font-size: 17px; font-weight: 800; }
@@ -249,7 +258,7 @@
     .quienes-card h3 { font-size:18px; font-weight:700; color: var(--navy); margin-bottom:10px; }
     .quienes-card p { font-size:15px; color: var(--gray-600); line-height:1.6; }
     .quienes-values { display:flex; gap:12px; flex-wrap:wrap; margin-top:40px; justify-content:center; }
-    .quienes-val { background: var(--accent-light); border:1px solid rgba(197,160,40,0.3); border-radius:100px; padding:8px 20px; font-size:14px; font-weight:600; color: var(--accent-dark); }
+    .quienes-val { background: var(--accent-light); border:1px solid rgba(36,128,58,0.3); border-radius:100px; padding:8px 20px; font-size:14px; font-weight:600; color: var(--accent-dark); }
 
     /* ── SERVICIOS ── */
     .servicios-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:28px; margin-top:48px; }
@@ -283,7 +292,7 @@
       background: linear-gradient(135deg, var(--blue), var(--accent));
       color: white; font-size: 18px; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(197,160,40,0.25);
+      margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(36,128,58,0.25);
     }
     .paso h3 { color: var(--navy); font-size: 16px; font-weight: 700; margin-bottom: 8px; }
     .paso p { color: var(--gray-600); font-size: 14px; line-height: 1.6; }
@@ -320,7 +329,7 @@
     .contratar-inner { display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start; }
     .planes-grid { display:flex; flex-direction:column; gap:16px; margin-top:28px; }
     .plan-card { background:#fff; border:2px solid #e2e8f0; border-radius:16px; padding:22px 24px; cursor:pointer; transition:border-color .2s,box-shadow .2s; }
-    .plan-card:hover,.plan-card.selected { border-color:var(--accent); box-shadow:0 4px 20px rgba(3,105,161,.12); }
+    .plan-card:hover,.plan-card.selected { border-color:var(--accent); box-shadow:0 4px 20px rgba(27,95,168,.12); }
     .plan-card.featured { border-color:var(--accent); position: relative; }
     .plan-hdr { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
     .plan-name { font-size:16px; font-weight:700; color: var(--navy); }
@@ -333,6 +342,8 @@
     .form-check-group { display:flex; flex-direction:column; gap:10px; margin:12px 0 20px; }
     .form-check { display:flex; align-items:center; gap:10px; font-size:14px; color:#374151; cursor:pointer; }
     .form-check input { accent-color:var(--accent); width:16px; height:16px; }
+    .form-group .form-check { display:flex; margin:0; font-weight:500; }
+    .form-group .form-check input { width:16px; height:16px; padding:0; flex:none; }
 
     /* ── BANCOS ── */
     .bancos { background: white; }
@@ -375,7 +386,10 @@
 
     /* ── SEGURIDAD ── */
     .seguridad { background: var(--gray-50); }
-    .seguridad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .seguridad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .seguridad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .seguridad-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { nav .nav-cta { display: none !important; } }
     .seg-card {
       background: white; border-radius: var(--radius);
       padding: 24px 20px; border: 1px solid var(--gray-200);
@@ -419,7 +433,7 @@
       font-family: inherit;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,200,0.08);
+      border-color: var(--blue); box-shadow: 0 0 0 3px rgba(27,95,168,0.08);
     }
     .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .btn-form {
@@ -427,13 +441,13 @@
       background: var(--accent); color: white; border: none;
       font-size: 15px; font-weight: 600; cursor: pointer;
       transition: all 0.2s; margin-top: 8px; font-family: inherit;
-      box-shadow: 0 4px 14px rgba(197,160,40,0.25);
+      box-shadow: 0 4px 14px rgba(36,128,58,0.25);
     }
-    .btn-form:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(197,160,40,0.35); }
+    .btn-form:hover { background: var(--accent-dark); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(36,128,58,0.35); }
     .form-note { text-align: center; font-size: 12px; color: var(--gray-400); margin-top: 10px; }
     .success-msg {
       display: none; background: var(--accent-light);
-      border: 1px solid rgba(197,160,40,0.25);
+      border: 1px solid rgba(36,128,58,0.25);
       border-radius: 10px; padding: 20px; text-align: center;
       color: var(--accent-dark); font-size: 15px; font-weight: 600;
     }
@@ -463,7 +477,7 @@
       display: none; position: fixed; top: 66px; left: 0; right: 0;
       background: white; border-bottom: 1px solid var(--gray-200);
       padding: 20px 5%; flex-direction: column; gap: 0; z-index: 99;
-      box-shadow: 0 4px 20px rgba(12,30,53,0.1);
+      box-shadow: 0 4px 20px rgba(15,76,92,0.1);
     }
     .mobile-menu.open { display: flex; }
     .mobile-menu a {
@@ -523,26 +537,7 @@
 
 <!-- ── NAV ── -->
 <nav>
-  <a href="#" class="nav-logo">
-    <div class="nav-logo-icon">
-      <svg viewBox="0 0 88 80" xmlns="http://www.w3.org/2000/svg" width="42" height="38" aria-label="SOFE">
-        <defs>
-          <linearGradient id="navOvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#C5A028"/>
-            <stop offset="55%" stop-color="#D4B040"/>
-            <stop offset="100%" stop-color="#e8761a"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="44" cy="40" rx="39" ry="34" fill="white" stroke="url(#navOvalGrad)" stroke-width="6"/>
-        <rect x="14" y="46" width="11" height="20" fill="#0f2a5c" rx="1.5"/>
-        <rect x="29" y="34" width="11" height="32" fill="#0f2a5c" rx="1.5"/>
-        <rect x="44" y="20" width="11" height="46" fill="#0f2a5c" rx="1.5"/>
-        <polyline points="12,44 28,30 44,17 62,10" stroke="#C5A028" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <polyline points="54,8 62,10 60,18" stroke="#C5A028" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-    </div>
-    <span class="nav-logo-text">SOFE<span>Corp</span></span>
-  </a>
+  <a href="#inicio" class="nav-logo" aria-label="SOFE, inicio"><img src="/sofe-logo.png" alt="SOFE" /></a>
   <ul class="nav-links">
     <li><a href="#quienes-somos">Quiénes somos</a></li>
     <li><a href="#capacidades">Servicios</a></li>
@@ -552,11 +547,7 @@
     <li><a href="#seguridad">Seguridad</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
-    <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=sofe" target="_blank" class="nav-cta" style="background:var(--navy);box-shadow:none;display:flex;align-items:center;gap:6px;font-size:13px">
-      <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h6M15 15h6"/></svg>
-      Administración SOFE
-    </a>
-    <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=cliente" target="_blank" class="nav-cta" style="display:flex;align-items:center;gap:6px;font-size:13px">
+    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="nav-cta" style="display:flex;align-items:center;gap:6px;font-size:13px">
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       Acceso Empresas
     </a>
@@ -576,8 +567,7 @@
   <a href="#bancos" onclick="closeMobileMenu()">Para bancos</a>
   <a href="#seguridad" onclick="closeMobileMenu()">Seguridad</a>
   <div class="mm-portals">
-    <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=cliente" target="_blank" class="mm-btn mm-btn-demo">Acceso Empresas</a>
-    <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=sofe" target="_blank" class="mm-btn" style="background:var(--navy);color:#fff">Administración SOFE</a>
+    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="mm-btn mm-btn-demo">Acceso Empresas</a>
     <a href="#demo" onclick="closeMobileMenu()" class="mm-btn" style="background:var(--navy);color:white">Solicitar demo</a>
   </div>
 </div>
@@ -590,19 +580,19 @@
   <div class="hero-inner">
     <div>
       <div class="hero-badge">República Dominicana</div>
-      <h1>Orquesta todos tus pagos empresariales desde <em>un solo lugar</em></h1>
-      <p class="hero-sub">Nómina, proveedores, tesorería y conciliación — en una sola plataforma, integrada con tu banco, con control total.</p>
+      <h1>Pagos, nómina y tesorería de tu empresa desde <em>un solo lugar</em></h1>
+      <p class="hero-sub">Paga a proveedores y nómina, controla aprobaciones, mira tu caja de todos los bancos y concilia, en una sola plataforma conectada a tu banco.</p>
       <div class="hero-actions" style="flex-direction:column;align-items:flex-start;gap:14px">
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="#demo" class="btn-primary">Solicitar demo gratuita</a>
           <a href="#capacidades" class="btn-secondary">Ver servicios →</a>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=cliente" target="_blank"
-             style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(12,30,53,0.25);transition:all 0.2s"
-             onmouseover="this.style.background='#1a3a72'" onmouseout="this.style.background='var(--navy)'">
+          <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank"
+             style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(15,76,92,0.25);transition:all 0.2s"
+             onmouseover="this.style.background='#176375'" onmouseout="this.style.background='var(--navy)'">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            Acceder — Portal Cliente PyME
+            Acceso empresas
           </a>
         </div>
       </div>
@@ -610,7 +600,7 @@
     <div class="hero-visual">
       <div class="dashboard-header">
         <span class="dash-title">PANEL DE TESORERÍA</span>
-        <span class="dash-live">En vivo</span>
+        <span class="dash-live">Ejemplo</span>
       </div>
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -636,15 +626,15 @@
       </div>
       <div class="bank-section-label">Saldos por banco</div>
       <div class="bank-row">
-        <div class="bank-name-wrap"><div class="bank-dot"></div><span class="bank-name">Banco Popular</span></div>
+        <div class="bank-name-wrap"><div class="bank-dot"></div><span class="bank-name">Banco principal</span></div>
         <span class="bank-balance">RD$ 2,450,000</span>
       </div>
       <div class="bank-row">
-        <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--blue)"></div><span class="bank-name">BHD León</span></div>
+        <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--blue)"></div><span class="bank-name">Banco 2</span></div>
         <span class="bank-balance">RD$ 1,180,000</span>
       </div>
       <div class="bank-row">
-        <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--orange)"></div><span class="bank-name">Banreservas</span></div>
+        <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--orange)"></div><span class="bank-name">Banco 3</span></div>
         <span class="bank-balance">RD$ 610,000</span>
       </div>
       <div class="total-row">
@@ -657,13 +647,13 @@
 
 <div class="trust-bar">
   <div class="trust-bar-inner">
-    <span class="trust-label">Diseñado para operar con</span>
+    <span class="trust-label">Multibanco desde el primer día</span>
     <div class="trust-banks">
-      <span class="trust-bank">BANCO POPULAR</span>
-      <span class="trust-bank">BHD LEÓN</span>
-      <span class="trust-bank">BANRESERVAS</span>
-      <span class="trust-bank">SCOTIABANK</span>
-      <span class="trust-bank">BANCO SANTA CRUZ</span>
+      <span class="trust-bank">Saldos de todos tus bancos</span>
+      <span class="trust-bank">Pagos ACH y LBTR</span>
+      <span class="trust-bank">Nómina TSS</span>
+      <span class="trust-bank">Doble aprobación</span>
+      <span class="trust-bank">Sin custodia de fondos</span>
     </div>
   </div>
 </div>
@@ -671,9 +661,9 @@
 <!-- ── PROBLEMA ── -->
 <section class="problema" id="solucion">
   <div class="section-inner">
-    <div class="section-tag" style="background:rgba(232,118,26,0.1);color:var(--orange)">El problema</div>
+    <div class="section-tag" style="background:rgba(242,140,40,0.1);color:var(--orange)">El problema</div>
     <h2>¿Te suena familiar?</h2>
-    <p class="section-sub">Cada semana, miles de empresas en la región pierden horas en procesos que deberían ser automáticos.</p>
+    <p class="section-sub">Cada semana, muchas empresas pierden horas en procesos que podrían ser automáticos.</p>
     <div class="solucion-grid">
       <div class="solucion-card">
         <div class="problema-icon">📋</div>
@@ -703,30 +693,30 @@
 <section class="quienes" id="quienes-somos">
   <div class="section-inner">
     <div class="section-tag">Quiénes somos</div>
-    <h2>La fintech de pagos B2B para la empresa latinoamericana</h2>
-    <p class="section-sub">Somos SOFECorp, una plataforma middleware de servicios financieros construida para la empresa mediana de República Dominicana. Facilitamos pagos, tesorería y cobranzas entre empresas y bancos, sin intermediar fondos.</p>
+    <h2>Tecnología financiera para la empresa dominicana</h2>
+    <p class="section-sub">SOFE es una plataforma de servicios financieros para la pequeña y mediana empresa formal de República Dominicana. Ordenamos pagos, nómina, tesorería y cobranzas entre tu empresa y tus bancos, sin intermediar fondos.</p>
     <div class="quienes-grid">
       <div class="quienes-card">
         <div class="quienes-icon">🎯</div>
         <h3>Nuestra misión</h3>
-        <p>Democratizar el acceso a infraestructura financiera de clase mundial para la empresa mediana. Que las capacidades que hoy solo tienen las grandes corporaciones estén al alcance de cualquier empresa bien gestionada.</p>
+        <p>Poner al alcance de la pequeña y mediana empresa las herramientas financieras que hoy solo tienen las grandes corporaciones.</p>
       </div>
       <div class="quienes-card">
         <div class="quienes-icon">🔗</div>
         <h3>Cómo operamos</h3>
-        <p>Somos un intermediario de iniciación de pagos (PISP). Nunca custodiamos fondos: orquestamos instrucciones entre tu empresa y tus bancos, garantizando trazabilidad, control y cumplimiento en cada operación.</p>
+        <p>Somos un proveedor de tecnología. Nunca custodiamos fondos: preparamos, aprobamos y enviamos instrucciones a tu banco, con trazabilidad y control en cada operación. El banco ejecuta y custodia.</p>
       </div>
       <div class="quienes-card">
         <div class="quienes-icon">🌎</div>
         <h3>Dónde estamos</h3>
-        <p>Equipo local en Santo Domingo, República Dominicana. Construidos para el mercado dominicano con visión regional. Hablamos tu idioma, conocemos tu banco y entendemos tu regulación.</p>
+        <p>Construida para el mercado dominicano, con visión regional en el Caribe. Hablamos tu idioma y conocemos tu operación: TSS, DGII, ACH y LBTR.</p>
       </div>
     </div>
     <div class="quienes-values">
       <span class="quienes-val">Transparencia total</span>
       <span class="quienes-val">Sin custodia de fondos</span>
-      <span class="quienes-val">Equipo local RD</span>
-      <span class="quienes-val">Regulación BCRD</span>
+      <span class="quienes-val">Hecho para RD</span>
+      <span class="quienes-val">Normativa dominicana</span>
       <span class="quienes-val">Multi-banco desde el día 1</span>
     </div>
   </div>
@@ -735,7 +725,7 @@
 <!-- ── SERVICIOS ── -->
 <section class="capacidades" id="capacidades">
   <div class="section-inner">
-    <div class="section-tag">Servicios SOFECorp</div>
+    <div class="section-tag">Servicios SOFE</div>
     <h2>Tres módulos. Un solo portal.</h2>
     <p class="section-sub">Pagos, Tesorería y Cobranzas integrados en una plataforma unificada, conectada a tus bancos y adaptada a los procesos de tu empresa.</p>
     <div class="servicios-grid">
@@ -748,7 +738,7 @@
         <ul class="serv-list">
           <li>Pagos únicos y masivos a proveedores</li>
           <li>Nómina como lote bancario ACH</li>
-          <li>Carga desde ERP (SAP, Oracle, CSV)</li>
+          <li>Carga desde tu ERP o archivo (CSV, Excel)</li>
           <li>Aprobaciones con doble control (Maker/Checker)</li>
           <li>Directorio de beneficiarios verificados (RNC/DGII)</li>
           <li>Historial y trazabilidad completa por instrucción</li>
@@ -762,8 +752,8 @@
         </div>
         <p class="serv-desc">Visibilidad total de la posición de caja multi-banco. Conciliación automática, agenda de compromisos futuros y proyección de flujo de efectivo.</p>
         <ul class="serv-list">
-          <li>Saldos consolidados multi-banco en tiempo real</li>
-          <li>Conciliación bancaria automática con vista de cartola</li>
+          <li>Saldos consolidados de todos tus bancos</li>
+          <li>Conciliación bancaria automática con el estado de cuenta</li>
           <li>Agenda de pagos futuros y compromisos de caja</li>
           <li>Proyección de flujo de efectivo a 7 y 30 días</li>
           <li>Alertas de liquidez configurables</li>
@@ -778,7 +768,7 @@
         </div>
         <p class="serv-desc">Emite solicitudes de cobro electrónicas a tus clientes y gestiona tu cartera por cobrar. Alertas preventivas antes del vencimiento para maximizar la tasa de cobro.</p>
         <ul class="serv-list">
-          <li>Links de cobro electrónico por email</li>
+          <li>Solicitudes de cobro por correo electrónico</li>
           <li>Directorio de clientes/deudores con historial</li>
           <li>Alertas preventivas de vencimiento (3 días antes)</li>
           <li>Seguimiento de estado: emitido, visto, pagado</li>
@@ -796,7 +786,7 @@
   <div class="section-inner">
     <div class="section-tag green">Cómo funciona</div>
     <h2>Simple para ti. Potente por dentro.</h2>
-    <p class="section-sub">SOFECorp se posiciona entre tu empresa y tus bancos, orquestando cada instrucción de forma segura y trazable.</p>
+    <p class="section-sub">SOFE se ubica entre tu empresa y tus bancos y ordena cada instrucción de forma segura y trazable.</p>
     <div class="pasos">
       <div class="paso">
         <div class="paso-num">1</div>
@@ -806,14 +796,14 @@
       <div class="paso-arrow">→</div>
       <div class="paso">
         <div class="paso-num">2</div>
-        <h3>SOFECorp orquesta</h3>
-        <p>Validamos, registramos en ledger inmutable y enrutamos la instrucción al banco correcto. Sin tocar los fondos.</p>
+        <h3>SOFE orquesta</h3>
+        <p>Validamos, registramos cada paso y enviamos la instrucción al banco correcto. Sin tocar los fondos.</p>
       </div>
       <div class="paso-arrow">→</div>
       <div class="paso">
         <div class="paso-num">3</div>
         <h3>El banco ejecuta</h3>
-        <p>Tu banco partner procesa el pago bajo su licencia. Te notificamos la confirmación en tiempo real vía webhook.</p>
+        <p>Tu banco procesa el pago bajo su licencia. Te avisamos cuando lo confirma, en el portal, por correo o a tu sistema.</p>
       </div>
     </div>
   </div>
@@ -824,7 +814,7 @@
   <div class="section-inner">
     <div class="section-tag">Empresas como la tuya</div>
     <h2>¿En cuál te reconoces?</h2>
-    <p class="section-sub">SOFECorp está diseñado para empresas medianas dominicanas que han crecido más rápido que sus procesos financieros.</p>
+    <p class="section-sub">SOFE está pensado para empresas dominicanas que crecieron más rápido que sus procesos financieros.</p>
     <div class="casos-grid">
       <div class="caso-card">
         <span class="caso-industry">Distribución</span>
@@ -832,7 +822,7 @@
         <p>Nómina quincenal en Excel, pagos a 60 proveedores al mes y el CFO revisando manualmente cada transferencia bancaria antes del cierre.</p>
         <div class="caso-result">
           <span class="caso-result-icon">✓</span>
-          <span class="caso-result-text">SOFECorp automatiza nómina y pagos masivos con doble control</span>
+          <span class="caso-result-text">SOFE automatiza nómina y pagos masivos con doble control</span>
         </div>
       </div>
       <div class="caso-card">
@@ -864,12 +854,12 @@
       <div>
         <div class="section-tag green">Contratar</div>
         <h2>Elige tu plan y empieza en días</h2>
-        <p class="section-sub">Sin implementaciones interminables. Sin licencias ocultas. Elige los módulos que necesitas y activa SOFECorp con tu banco actual.</p>
+        <p class="section-sub">Sin implementaciones interminables. Elige los módulos que necesitas y empieza con tu banco actual.</p>
         <div class="planes-grid">
           <div class="plan-card">
             <div class="plan-hdr">
               <span class="plan-name">💳 Solo Pagos</span>
-              <span class="plan-price">Desde RD$ 1,500/mes</span>
+              <span class="plan-price">Según volumen</span>
             </div>
             <div class="plan-desc">Pagos únicos, masivos y nómina. Ideal para empresas que quieren automatizar la operación de pagos a proveedores.</div>
             <div class="plan-features">✓ Preparar pago · Aprobaciones · Historial · Directorio de proveedores</div>
@@ -877,57 +867,57 @@
           <div class="plan-card featured">
             <div class="plan-hdr">
               <span class="plan-name">⭐ Pagos + Tesorería</span>
-              <span class="plan-price" style="color:var(--accent)">Desde RD$ 2,800/mes</span>
+              <span class="plan-price">Según volumen</span>
             </div>
-            <div class="plan-desc">El combo más solicitado. Pagos completos más visibilidad de caja y conciliación automática.</div>
+            <div class="plan-desc">Pagos completos más visibilidad de caja y conciliación automática.</div>
             <div class="plan-features">✓ Todo de Pagos · Saldos · Conciliación · Agenda · Proyección de flujo</div>
           </div>
           <div class="plan-card">
             <div class="plan-hdr">
               <span class="plan-name">🏢 Suite Completa</span>
-              <span class="plan-price">Desde RD$ 4,500/mes</span>
+              <span class="plan-price">Según volumen</span>
             </div>
             <div class="plan-desc">Los tres módulos: Pagos, Tesorería y Cobranzas. Para la empresa que quiere control financiero total.</div>
             <div class="plan-features">✓ Pagos · Tesorería · Cobranzas · Reportería completa · Soporte prioritario</div>
           </div>
         </div>
-        <p style="font-size:13px;color:#94a3b8;margin-top:16px">* Precios referenciales. Cotización final según volumen de transacciones y bancos conectados. Todos los planes incluyen soporte en español y onboarding guiado.</p>
+        <p style="font-size:13px;color:#94a3b8;margin-top:16px">El precio depende del volumen de operaciones y de los bancos conectados. Todos los planes incluyen soporte en español e incorporación guiada.</p>
       </div>
       <div class="contratar-form">
         <h3>Solicitar cotización</h3>
-        <p>Cuéntanos tu caso y te enviamos una propuesta en 24 horas.</p>
-        <form id="cotizacionForm" onsubmit="submitCotizacion(event)">
+        <p>Cuéntanos tu caso y te enviamos una propuesta.</p>
+        <form id="cotizacionForm" onsubmit="submitLead(event, 'cotizacion')" >
           <div class="form-row">
             <div class="form-group">
               <label>Nombre *</label>
-              <input type="text" placeholder="Tu nombre" required />
+              <input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required />
             </div>
             <div class="form-group">
               <label>Empresa *</label>
-              <input type="text" placeholder="Nombre de la empresa" required />
+              <input type="text" name="company" autocomplete="organization" placeholder="Nombre de la empresa" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Correo corporativo *</label>
-              <input type="email" placeholder="nombre@empresa.com" required />
+              <input type="email" name="email" autocomplete="email" placeholder="nombre@empresa.com" required />
             </div>
             <div class="form-group">
               <label>Teléfono</label>
-              <input type="tel" placeholder="+1 (809)" />
+              <input type="tel" name="phone" autocomplete="tel" placeholder="+1 (809)" />
             </div>
           </div>
           <div class="form-group">
             <label>Módulos de interés</label>
             <div class="form-check-group">
-              <label class="form-check"><input type="checkbox" checked /> 💳 Pagos (pagos únicos, masivos, nómina)</label>
-              <label class="form-check"><input type="checkbox" checked /> 🏦 Tesorería (saldos, conciliación, agenda)</label>
-              <label class="form-check"><input type="checkbox" /> 📥 Cobranzas (links de cobro, cartera)</label>
+              <label class="form-check"><input type="checkbox" name="modules" value="pagos" checked /> 💳 Pagos (pagos únicos, masivos, nómina)</label>
+              <label class="form-check"><input type="checkbox" name="modules" value="tesoreria" checked /> 🏦 Tesorería (saldos, conciliación, agenda)</label>
+              <label class="form-check"><input type="checkbox" name="modules" value="cobranzas" /> 📥 Cobranzas (solicitudes de cobro, cartera)</label>
             </div>
           </div>
           <div class="form-group">
             <label>Volumen mensual estimado de pagos</label>
-            <select>
+            <select name="volume">
               <option value="">Seleccionar...</option>
               <option>Menos de 50 pagos / mes</option>
               <option>50 – 200 pagos / mes</option>
@@ -937,13 +927,15 @@
           </div>
           <div class="form-group">
             <label>Mensaje (opcional)</label>
-            <textarea rows="3" placeholder="Cuéntanos tu caso..."></textarea>
+            <textarea name="message" rows="3" maxlength="2000" placeholder="Cuéntanos tu caso..."></textarea>
           </div>
+          <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button type="submit" class="btn-form">Solicitar cotización →</button>
-          <p class="form-note">Respondemos en menos de 24 horas hábiles · Sin compromiso</p>
+          <p class="form-note">Te respondemos en 1 día hábil · Sin compromiso</p>
+          <p class="form-error" role="alert">No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos a <a href="mailto:admin@sofecorp.com">admin@sofecorp.com</a>.</p>
         </form>
         <div class="success-msg" id="cotizacionMsg">
-          ✓ ¡Gracias! Recibirás nuestra propuesta en las próximas 24 horas.
+          ✓ ¡Gracias! Te enviaremos una propuesta a la brevedad.
         </div>
       </div>
     </div>
@@ -957,7 +949,7 @@
       <div>
         <div class="section-tag">Para bancos</div>
         <h2>Amplía tu oferta empresarial sin construir la plataforma</h2>
-        <p class="section-sub">SOFECorp no compite con tu banco — te ayuda a llegar a más empresas con una propuesta que hoy no tienes.</p>
+        <p class="section-sub">SOFE no compite con tu banco: te ayuda a llegar a más empresas con una propuesta que hoy no tienes.</p>
         <div class="bancos-features">
           <div class="banco-feat">
             <div class="banco-feat-icon">🏢</div>
@@ -977,13 +969,13 @@
             <div class="banco-feat-icon">🔧</div>
             <div>
               <h4>Sin inversión tecnológica</h4>
-              <p>SOFECorp construye y mantiene la plataforma. Tú aportas la licencia. Revenue share acordado.</p>
+              <p>SOFE construye y mantiene la plataforma. Tú aportas la licencia y la ejecución bancaria.</p>
             </div>
           </div>
         </div>
       </div>
       <div class="bancos-visual">
-        <div class="bv-title">Lo que SOFECorp aporta al banco partner</div>
+        <div class="bv-title">Lo que SOFE aporta al banco aliado</div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
           <span class="bv-text">Visibilidad multi-empresa sin desarrollo propio</span>
@@ -994,7 +986,7 @@
         </div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
-          <span class="bv-text">Clientes nuevos que llegan referidos por SOFECorp</span>
+          <span class="bv-text">Clientes nuevos que llegan referidos por SOFE</span>
         </div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
@@ -1006,10 +998,10 @@
         </div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
-          <span class="bv-text">Revenue share por cada transacción orquestada</span>
+          <span class="bv-text">Modelo comercial acordado con cada banco</span>
         </div>
         <div class="bv-cta">
-          <a href="#demo" class="btn-primary" style="font-size:14px;padding:11px 24px;">Hablar con el equipo SOFECorp →</a>
+          <a href="#demo" class="btn-primary" style="font-size:14px;padding:11px 24px;">Hablar con el equipo SOFE →</a>
         </div>
       </div>
     </div>
@@ -1021,37 +1013,37 @@
   <div class="section-inner">
     <div class="section-tag">Seguridad y cumplimiento</div>
     <h2>Construido para el sistema financiero</h2>
-    <p class="section-sub">SOFECorp opera bajo los estándares de seguridad y cumplimiento que exige el sector bancario dominicano.</p>
+    <p class="section-sub">La seguridad está en el diseño de SOFE desde el primer día.</p>
     <div class="seguridad-grid">
       <div class="seg-card">
         <div class="seg-icon">🔒</div>
-        <h3>Arquitectura PCI-DSS</h3>
-        <p>Diseño orientado al estándar PCI-DSS para protección de datos de pago. <em style="font-size:12px;color:var(--gray-400)">(Certificación en proceso)</em></p>
+        <h3>Doble factor de acceso</h3>
+        <p>Ingreso con código por correo o app autenticadora, control de sesiones y dispositivos, y bloqueo ante intentos fallidos.</p>
       </div>
       <div class="seg-card">
         <div class="seg-icon">⚖️</div>
         <h3>Ley 155-17</h3>
-        <p>Marco de cumplimiento AML/CFT en implementación. KYB en el onboarding de cada cliente.</p>
+        <p>Verificación de cada empresa (KYB) al incorporarla, alineada con la normativa de prevención de lavado de activos.</p>
       </div>
       <div class="seg-card">
         <div class="seg-icon">🛡️</div>
         <h3>Sin tocar fondos</h3>
-        <p>SOFECorp orquesta instrucciones. El banco ejecuta y custodia. Nunca somos contraparte.</p>
+        <p>SOFE prepara y envía instrucciones. El banco ejecuta y custodia. Nunca somos contraparte.</p>
       </div>
       <div class="seg-card">
         <div class="seg-icon">📜</div>
-        <h3>Ledger inmutable</h3>
-        <p>Cada operación queda registrada con trazabilidad completa de quién instruyó, aprobó y ejecutó.</p>
+        <h3>Auditoría completa</h3>
+        <p>Cada operación queda registrada: quién la preparó, quién la aprobó y cuándo se ejecutó.</p>
       </div>
       <div class="seg-card">
         <div class="seg-icon">🔑</div>
-        <h3>OAuth2 · mTLS · FAPI</h3>
-        <p>Protocolos de autenticación de grado bancario para todas las integraciones API. <em style="font-size:12px;color:var(--gray-400)">(En implementación)</em></p>
+        <h3>Integraciones seguras</h3>
+        <p>Llaves API con permisos por función, direcciones IP permitidas y avisos firmados a tus sistemas.</p>
       </div>
       <div class="seg-card">
         <div class="seg-icon">☁️</div>
-        <h3>AWS · Alta disponibilidad</h3>
-        <p>Infraestructura en AWS con meta de alta disponibilidad. Respaldo y recuperación diseñados para continuidad operacional.</p>
+        <h3>Datos cifrados</h3>
+        <p>Información cifrada en tránsito y en reposo, en infraestructura de nube con respaldos diarios.</p>
       </div>
     </div>
   </div>
@@ -1063,13 +1055,13 @@
     <div class="demo-inner">
       <div class="demo-left">
         <div class="section-tag green">Solicitar demo</div>
-        <h2>Ve SOFECorp en acción</h2>
-        <p class="section-sub">Una sesión de 30 minutos. Sin compromiso. Te mostramos cómo SOFECorp resuelve los procesos financieros de tu empresa.</p>
+        <h2>Ve SOFE en acción</h2>
+        <p class="section-sub">Una sesión de 30 minutos, sin compromiso. Te mostramos cómo SOFE ordena los procesos financieros de tu empresa.</p>
         <div class="demo-trust">
-          <div class="trust-item"><div class="trust-icon">✓</div>Implementación guiada, orientada a tiempo reducido</div>
-          <div class="trust-item"><div class="trust-icon">✓</div>Modelo PISP: operas con tu banco actual</div>
-          <div class="trust-item"><div class="trust-icon">✓</div>Soporte en español, equipo local en RD</div>
-          <div class="trust-item"><div class="trust-icon">✓</div>Precios transparentes desde RD$ 1,500/mes</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>Incorporación guiada, en pocos días</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>Operas con tu banco actual</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>Soporte en español</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>Precio según el volumen de tu empresa</div>
         </div>
         <div class="demo-stats">
           <div class="stat">
@@ -1082,53 +1074,55 @@
           </div>
           <div class="stat">
             <div class="stat-value">RD</div>
-            <div class="stat-label">Equipo local</div>
+            <div class="stat-label">Hecho para RD</div>
           </div>
         </div>
       </div>
       <div class="demo-form">
         <h3>Agenda tu demo</h3>
-        <p>Completa el formulario y te contactamos en menos de 24 horas.</p>
-        <form id="demoForm" onsubmit="submitDemo(event)">
+        <p>Completa el formulario y te contactamos para agendarla.</p>
+        <form id="demoForm" onsubmit="submitLead(event, 'demo')" >
           <div class="form-row">
             <div class="form-group">
               <label>Nombre *</label>
-              <input type="text" placeholder="Tu nombre" required />
+              <input type="text" name="name" autocomplete="name" placeholder="Tu nombre" required />
             </div>
             <div class="form-group">
               <label>Empresa *</label>
-              <input type="text" placeholder="Nombre de la empresa" required />
+              <input type="text" name="company" autocomplete="organization" placeholder="Nombre de la empresa" required />
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
               <label>Correo corporativo *</label>
-              <input type="email" placeholder="nombre@empresa.com" required />
+              <input type="email" name="email" autocomplete="email" placeholder="nombre@empresa.com" required />
             </div>
             <div class="form-group">
               <label>Teléfono *</label>
-              <input type="tel" placeholder="+1 (809)" required />
+              <input type="tel" name="phone" autocomplete="tel" placeholder="+1 (809)" required />
             </div>
           </div>
           <div class="form-group">
             <label>Cargo *</label>
-            <input type="text" placeholder="CFO, Gerente Financiero, Director..." required />
+            <input type="text" name="jobTitle" placeholder="CFO, Gerente Financiero, Director..." required />
           </div>
           <div class="form-group">
             <label>Módulo de mayor interés</label>
-            <select>
+            <select name="modules">
               <option value="">Seleccionar...</option>
-              <option>💳 Pagos (pagos únicos, masivos, nómina)</option>
-              <option>🏦 Tesorería (saldos, conciliación, agenda)</option>
-              <option>📥 Cobranzas (links de cobro, cartera)</option>
-              <option>Suite completa (los tres módulos)</option>
+              <option value="pagos">💳 Pagos (pagos únicos, masivos, nómina)</option>
+              <option value="tesoreria">🏦 Tesorería (saldos, conciliación, agenda)</option>
+              <option value="cobranzas">📥 Cobranzas (solicitudes de cobro, cartera)</option>
+              <option value="suite">Suite completa (los tres módulos)</option>
             </select>
           </div>
+          <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button type="submit" class="btn-form">Solicitar demo gratuita →</button>
-          <p class="form-note">Respondemos en menos de 24 horas hábiles · Sin compromiso</p>
+          <p class="form-note">Te respondemos en 1 día hábil · Sin compromiso</p>
+          <p class="form-error" role="alert">No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos a <a href="mailto:admin@sofecorp.com">admin@sofecorp.com</a>.</p>
         </form>
         <div class="success-msg" id="successMsg">
-          ✓ ¡Gracias! Nos pondremos en contacto contigo en las próximas 24 horas.
+          ✓ ¡Gracias! Te contactaremos en 1 día hábil para agendar la demo.
         </div>
       </div>
     </div>
@@ -1144,45 +1138,45 @@
     <div class="faq-list">
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
-          ¿Necesito cambiar de banco para usar SOFECorp?
+          ¿Necesito cambiar de banco para usar SOFE?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">No. SOFECorp opera con tu banco actual. Somos un middleware que se conecta a los bancos con los que ya trabajas: Banco Popular, BHD León, Banreservas y otros. No tienes que abrir cuentas nuevas.</div>
+        <div class="faq-a">No. SOFE trabaja con los bancos que ya usas: consulta los saldos de todos y prepara los pagos para que tu banco los ejecute. No tienes que abrir cuentas nuevas.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           ¿Cuánto tarda el onboarding?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">El onboarding típico toma entre 5 y 10 días hábiles: configuración de la empresa, conexión con tu banco y capacitación del equipo. Contamos con soporte dedicado durante todo el proceso.</div>
+        <div class="faq-a">La incorporación incluye la configuración de la empresa, la conexión con tus bancos y la capacitación del equipo. Te acompañamos durante todo el proceso.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
-          ¿SOFECorp maneja o custodia mis fondos?
+          ¿SOFE maneja o custodia mis fondos?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">No. Somos un intermediario de iniciación de pagos (PISP). Nunca tocamos tus fondos: tu banco ejecuta y custodia en todo momento. SOFECorp solo orquesta las instrucciones.</div>
+        <div class="faq-a">No. Nunca tocamos tus fondos: tu banco ejecuta y custodia en todo momento. SOFE solo prepara y envía las instrucciones.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           ¿Qué tan segura es la plataforma?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">SOFECorp está diseñado conforme a estándares PCI-DSS, opera bajo AWS con alta disponibilidad y registra cada operación en un ledger inmutable. Cumplimos con la Ley 155-17 de prevención de lavado de activos en el proceso de onboarding de clientes.</div>
+        <div class="faq-a">Usa doble factor de acceso, cifra los datos y registra cada operación con su responsable. Al incorporar cada empresa verificamos su identidad, en línea con la Ley 155-17.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
-          ¿Puedo integrar SOFECorp con mi ERP?
+          ¿Puedo integrar SOFE con mi ERP?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">Sí. Soportamos carga de archivos desde SAP, Oracle/NetSuite, QuickBooks y archivos CSV/Excel. También ofrecemos API REST para integraciones directas con cualquier sistema.</div>
+        <div class="faq-a">Sí. Puedes cargar archivos CSV o Excel exportados de tu sistema y también conectar tu ERP directamente por API, con llaves de acceso y permisos por función.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           ¿Cuál es el contrato mínimo?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">Empezamos con contratos mensuales sin permanencia mínima. Los planes anuales incluyen un descuento del 15%. Conversamos de eso en la demo.</div>
+        <div class="faq-a">Lo conversamos en la demo según el tamaño y las necesidades de tu empresa.</div>
       </div>
     </div>
   </div>
@@ -1192,25 +1186,8 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-brand">
-      <div class="footer-logo-wrap">
-        <svg viewBox="0 0 88 80" xmlns="http://www.w3.org/2000/svg" width="40" height="36" aria-label="SOFE">
-          <defs>
-            <linearGradient id="ftOvalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#C5A028"/>
-              <stop offset="55%" stop-color="#D4B040"/>
-              <stop offset="100%" stop-color="#e8761a"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="44" cy="40" rx="39" ry="34" fill="rgba(255,255,255,0.08)" stroke="url(#ftOvalGrad)" stroke-width="6"/>
-          <rect x="14" y="46" width="11" height="20" fill="rgba(255,255,255,0.85)" rx="1.5"/>
-          <rect x="29" y="34" width="11" height="32" fill="rgba(255,255,255,0.85)" rx="1.5"/>
-          <rect x="44" y="20" width="11" height="46" fill="rgba(255,255,255,0.85)" rx="1.5"/>
-          <polyline points="12,44 28,30 44,17 62,10" stroke="#C5A028" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <polyline points="54,8 62,10 60,18" stroke="#C5A028" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <div class="footer-logo-text">SOFE<span>Corp</span></div>
-      </div>
-      <p class="footer-tagline">Soluciones Operativas y Financieras para Empresas. República Dominicana</p>
+      <div class="footer-logo-wrap"><img src="/sofe-logo-negativo.png" alt="SOFE" /></div>
+      <p class="footer-tagline">Soluciones Operacionales y Financieras para Empresas. República Dominicana</p>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Servicios</div>
@@ -1228,16 +1205,15 @@
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Acceso directo</div>
-      <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=cliente" target="_blank">Acceso Empresas (Portal Cliente)</a>
-      <a href="https://sofecorp-portal.onrender.com/api/portal-access?portal=sofe" target="_blank">Administración SOFE (Interno)</a>
+      <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank">Acceso empresas</a>
+      <a href="https://app.sofecorp.com/login?portal=sofe" target="_blank" rel="noopener">Acceso equipo SOFE</a>
       <a href="#demo">Solicitar demo</a>
-      <a href="mailto:hola@sofecorp.com.do">hola@sofecorp.com.do</a>
-      <a href="https://sofecorp.com.do" target="_blank">sofecorp.com.do</a>
-      <a href="#">Santo Domingo, RD</a>
+      <a href="mailto:admin@sofecorp.com">admin@sofecorp.com</a>
+      <span style="color:rgba(255,255,255,0.55);font-size:14px">Santo Domingo, RD</span>
     </div>
   </div>
   <div class="footer-copy">
-    <span>© 2026 SOFECorp · Soluciones Operativas y Financieras para Empresas</span>
+    <span>© 2026 Soluciones Operacionales y Financieras para Empresas SpA</span>
     <span>Santo Domingo, República Dominicana</span>
   </div>
 </footer>
@@ -1254,26 +1230,40 @@
     });
   });
 
-  // Demo form
-  function submitDemo(e) {
+  // Formularios: envían la solicitud a la API de SOFE
+  const API_URL = 'https://api.sofecorp.com';
+  async function submitLead(e, kind) {
     e.preventDefault();
-    document.getElementById('demoForm').style.display = 'none';
-    document.getElementById('successMsg').style.display = 'block';
-  }
-
-  // Cotización form
-  function submitCotizacion(e) {
-    e.preventDefault();
-    document.getElementById('cotizacionForm').style.display = 'none';
-    document.getElementById('cotizacionMsg').style.display = 'block';
+    const form = e.target;
+    if (!form.reportValidity()) return;
+    const btn = form.querySelector('button[type=submit]');
+    const err = form.querySelector('.form-error');
+    const fd = new FormData(form);
+    const body = { kind, modules: fd.getAll('modules').filter(Boolean) };
+    ['name','company','email','phone','jobTitle','volume','message','website'].forEach(k => {
+      const v = fd.get(k); if (v) body[k] = String(v);
+    });
+    btn.disabled = true; err.style.display = 'none';
+    try {
+      const r = await fetch(API_URL + '/api/v1/public/leads', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      });
+      if (!r.ok) throw new Error(String(r.status));
+      form.style.display = 'none';
+      document.getElementById(kind === 'demo' ? 'successMsg' : 'cotizacionMsg').style.display = 'block';
+    } catch (_) {
+      err.style.display = 'block';
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   // Nav shadow on scroll
   window.addEventListener('scroll', () => {
     const nav = document.querySelector('nav');
     nav.style.boxShadow = window.scrollY > 20
-      ? '0 2px 20px rgba(12,30,53,0.12)'
-      : '0 1px 12px rgba(12,30,53,0.07)';
+      ? '0 2px 20px rgba(15,76,92,0.12)'
+      : '0 1px 12px rgba(15,76,92,0.07)';
   });
 
   // Hamburger menu
