@@ -1,0 +1,9 @@
+# No publicar archivos internos del repositorio
+.git
+.gitignore
+.DS_Store
+.assetsignore
+wrangler.jsonc
+render.yaml
+PortalSofeCorp.html
+*.md

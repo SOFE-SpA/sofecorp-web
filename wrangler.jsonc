@@ -1,0 +1,9 @@
+// Cloudflare Workers (solo archivos estáticos) para www.sofecorp.com
+{
+  "name": "sofecorp-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  }
+}
