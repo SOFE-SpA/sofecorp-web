@@ -219,3 +219,74 @@ open('index.html','w').write(s)
 s=open('index.html').read()
 s=s.replace('.seguridad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }','.seguridad-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }\n    @media (max-width: 860px) { .seguridad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }\n    @media (max-width: 560px) { .seguridad-grid { grid-template-columns: 1fr; } }\n    @media (max-width: 640px) { nav .nav-cta { display: none !important; } }')
 open('index.html','w').write(s)
+
+# ── 16-dic-2026: SOFE empresa chilena, base Chile y operación en República Dominicana ──
+s=open('index.html').read()
+def r2(a,b,count=0):
+    global s
+    if a not in s: raise SystemExit('NO ENCONTRADO: '+a[:90])
+    s=s.replace(a,b) if count==0 else s.replace(a,b,count)
+r2('pequeña y mediana empresa en República Dominicana, en una sola plataforma','pequeña y mediana empresa en Chile y República Dominicana, en una sola plataforma')
+r2('<div class="hero-badge">República Dominicana</div>','<div class="hero-badge">Chile · República Dominicana</div>')
+# Panel de ejemplo en pesos chilenos
+for a,b in [('RD$ 4.2M','$ 425 M'),('RD$ 1.1M','$ 112 M'),('RD$ 890K','$ 89 M'),('RD$ 320K','$ 32 M'),
+            ('RD$ 2,450,000','$ 245.000.000'),('RD$ 1,180,000','$ 118.000.000'),('RD$ 610,000','$ 61.000.000'),('RD$ 4,240,000','$ 424.000.000')]:
+    r2(a,b)
+r2('<span class="trust-bank">Pagos ACH y LBTR</span>','<span class="trust-bank">Transferencias TEF, ACH y LBTR</span>')
+r2('<span class="trust-bank">Nómina TSS</span>','<span class="trust-bank">Nómina con Previred y TSS</span>')
+r2('<p>Cálculos manuales de TSS, AFP y SFS. Errores frecuentes, tiempo perdido, riesgo de incumplimiento fiscal y laboral.</p>',
+   '<p>Cálculo manual de cotizaciones e impuestos: AFP, salud y cesantía en Chile; TSS en República Dominicana. Errores frecuentes, tiempo perdido y riesgo de incumplimiento laboral y tributario.</p>')
+r2('<h2>Tecnología financiera para la empresa dominicana</h2>','<h2>Tecnología financiera para la pequeña y mediana empresa</h2>')
+r2('SOFE es una plataforma de servicios financieros para la pequeña y mediana empresa formal de República Dominicana. Ordenamos pagos, nómina, tesorería y cobranzas entre tu empresa y tus bancos, sin intermediar fondos.',
+   'SOFE es una empresa chilena de tecnología financiera para la pequeña y mediana empresa. Opera en Chile y en República Dominicana, y ordena pagos, nómina, tesorería y cobranzas entre tu empresa y tus bancos, sin intermediar fondos.')
+r2('<p>Construida para el mercado dominicano, con visión regional en el Caribe. Hablamos tu idioma y conocemos tu operación: TSS, DGII, ACH y LBTR.</p>',
+   '<p>Con base en Santiago de Chile y operación en República Dominicana. Cada empresa trabaja con las reglas de su país: SII, Previred, TEF y CLP en Chile; DGII, TSS, ACH y LBTR en República Dominicana.</p>')
+r2('<span class="quienes-val">Hecho para RD</span>','<span class="quienes-val">Chile y República Dominicana</span>')
+r2('<span class="quienes-val">Normativa dominicana</span>','<span class="quienes-val">Normativa de cada país</span>')
+# Servicios
+r2('Pagos, Tesorería y Cobranzas integrados en una plataforma unificada, conectada a tus bancos y adaptada a los procesos de tu empresa.',
+   'Pagos, Tesorería y Cobranzas integrados en una plataforma unificada, conectada a tus bancos y adaptada a los procesos de tu empresa. Un solo ingreso para todas las empresas de tu grupo y app móvil (en pruebas).')
+r2('<li>Nómina como lote bancario ACH</li>','<li>Nómina con cálculo según el país y archivo Previred en Chile</li>')
+r2('<li>Aprobaciones con doble control (Maker/Checker)</li>','<li>Firmas por monto y nivel de aprobador, con doble control (Maker/Checker)</li>\n          <li>Retenciones: honorarios en Chile; ITBIS e ISR en República Dominicana</li>\n          <li>Cuentas por pagar con orden de compra y documentos SII o NCF</li>')
+r2('<li>Directorio de beneficiarios verificados (RNC/DGII)</li>','<li>Directorio de beneficiarios verificados (RUT o RNC)</li>')
+r2('<li>Alertas de liquidez configurables</li>','<li>Alertas de liquidez configurables</li>\n          <li>Créditos bancarios y posición financiera</li>\n          <li>Feriados bancarios de cada país</li>')
+r2('<li>Directorio de clientes/deudores con historial</li>','<li>Directorio de clientes/deudores con historial</li>\n          <li>Facturas con documento SII o NCF</li>')
+r2('<li>Alertas preventivas de vencimiento (3 días antes)</li>','<li>Recordatorios automáticos antes del vencimiento</li>')
+r2('SOFE está pensado para empresas dominicanas que crecieron más rápido que sus procesos financieros.','SOFE está pensado para empresas que crecieron más rápido que sus procesos financieros.')
+# Seguridad
+r2('<h3>Ley 155-17</h3>\n        <p>Verificación de cada empresa (KYB) al incorporarla, alineada con la normativa de prevención de lavado de activos.</p>',
+   '<h3>Prevención de lavado de activos</h3>\n        <p>Verificación de cada empresa (KYB) al incorporarla, según la normativa de cada país: Ley 19.913 en Chile y Ley 155-17 en República Dominicana.</p>')
+r2('Al incorporar cada empresa verificamos su identidad, en línea con la Ley 155-17.','Al incorporar cada empresa verificamos su identidad, según la normativa de prevención de lavado de activos de cada país (Ley 19.913 en Chile y Ley 155-17 en República Dominicana).')
+r2('<div class="stat-value">RD</div>\n            <div class="stat-label">Hecho para RD</div>','<div class="stat-value">CL · RD</div>\n            <div class="stat-label">Chile y Rep. Dominicana</div>')
+# Formularios: país y teléfono
+r2('placeholder="+1 (809)"','placeholder="+56 9 · +1 809"')
+r2('''          <div class="form-group">
+            <label>Módulos de interés</label>''','''          <div class="form-group">
+            <label>País de la empresa *</label>
+            <select name="country" required>
+              <option value="">Seleccionar...</option>
+              <option value="CL">Chile</option>
+              <option value="DO">República Dominicana</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Módulos de interés</label>''',1)
+r2('''            <input type="text" name="jobTitle" placeholder="CFO, Gerente Financiero, Director..." required />
+          </div>''','''            <input type="text" name="jobTitle" placeholder="CFO, Gerente Financiero, Director..." required />
+          </div>
+          <div class="form-group">
+            <label>País de la empresa *</label>
+            <select name="country" required>
+              <option value="">Seleccionar...</option>
+              <option value="CL">Chile</option>
+              <option value="DO">República Dominicana</option>
+            </select>
+          </div>''',1)
+r2("['name','company','email','phone','jobTitle','volume','message','website']","['name','company','email','phone','jobTitle','country','volume','message','website']")
+# Pie de página
+r2('<p class="footer-tagline">Soluciones Operacionales y Financieras para Empresas. República Dominicana</p>','<p class="footer-tagline">Soluciones Operacionales y Financieras para Empresas. Chile · República Dominicana</p>')
+r2('<span style="color:rgba(255,255,255,0.55);font-size:14px">Santo Domingo, RD</span>','<span style="color:rgba(255,255,255,0.55);font-size:14px">Santiago, Chile</span>')
+r2('<span>© 2026 Soluciones Operacionales y Financieras para Empresas SpA</span>\n    <span>Santo Domingo, República Dominicana</span>',
+   '<span>© 2026 Soluciones Operacionales y Financieras para Empresas SpA · RUT 78.574.433-0</span>\n    <span>Santiago, Chile · Operación en República Dominicana</span>')
+open('index.html','w').write(s)
+print('RD$ restantes:', s.count('RD$'), '· Santo Domingo:', s.count('Santo Domingo'))
