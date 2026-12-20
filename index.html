@@ -55,7 +55,7 @@
       backdrop-filter: blur(12px);
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 5%;
-      height: 66px;
+      height: 90px;
       border-bottom: 1px solid var(--gray-200);
       box-shadow: 0 1px 12px rgba(15,76,92,0.07);
     }
@@ -63,7 +63,7 @@
       display: flex; align-items: center; gap: 10px;
       text-decoration: none;
     }
-    .nav-logo img { height: 40px; width: auto; display: block; }
+    .nav-logo img { height: 72px; width: auto; display: block; }
     .footer-logo-wrap img { height: 44px; width: auto; display: block; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .form-error { display: none; margin-top: 10px; font-size: 13px; color: #9B1C1C; }
@@ -89,7 +89,7 @@
       min-height: 100vh;
       background: linear-gradient(160deg, #F4F6F9 0%, #EAF3F5 45%, #F1F8F3 100%);
       display: flex; align-items: center;
-      padding: 100px 5% 80px;
+      padding: 120px 5% 80px;
       position: relative; overflow: hidden;
     }
     .hero-blob-1 {
@@ -474,7 +474,7 @@
     }
     .hamburger span { display: block; width: 22px; height: 2px; background: var(--navy); border-radius: 2px; transition: all 0.25s; }
     .mobile-menu {
-      display: none; position: fixed; top: 66px; left: 0; right: 0;
+      display: none; position: fixed; top: 90px; left: 0; right: 0;
       background: white; border-bottom: 1px solid var(--gray-200);
       padding: 20px 5%; flex-direction: column; gap: 0; z-index: 99;
       box-shadow: 0 4px 20px rgba(15,76,92,0.1);
@@ -547,11 +547,10 @@
     <li><a href="#seguridad">Seguridad</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
-    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="nav-cta" style="display:flex;align-items:center;gap:6px;font-size:13px">
+    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="nav-cta" style="display:flex;align-items:center;gap:6px;font-size:13px;background:var(--blue);box-shadow:0 2px 8px rgba(27,95,168,0.25)" onmouseover="this.style.background='#164e8a'" onmouseout="this.style.background='var(--blue)'">
       <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
       Acceso Empresas
     </a>
-    <a href="#demo" class="nav-cta" style="background:transparent;border:1.5px solid var(--accent);color:var(--accent);box-shadow:none;font-size:13px">Solicitar demo</a>
     <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menú">
       <span></span><span></span><span></span>
     </button>
@@ -567,8 +566,7 @@
   <a href="#bancos" onclick="closeMobileMenu()">Para bancos</a>
   <a href="#seguridad" onclick="closeMobileMenu()">Seguridad</a>
   <div class="mm-portals">
-    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="mm-btn mm-btn-demo">Acceso Empresas</a>
-    <a href="#demo" onclick="closeMobileMenu()" class="mm-btn" style="background:var(--navy);color:white">Solicitar demo</a>
+    <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="mm-btn mm-btn-demo" style="background:var(--blue)">Acceso Empresas</a>
   </div>
 </div>
 
@@ -581,19 +579,11 @@
     <div>
       <div class="hero-badge">Chile · República Dominicana</div>
       <h1>Pagos, nómina y tesorería de tu empresa desde <em>un solo lugar</em></h1>
-      <p class="hero-sub">Paga a proveedores y nómina, controla aprobaciones, mira tu caja de todos los bancos y concilia, en una sola plataforma conectada a tu banco.</p>
+      <p class="hero-sub">Paga a proveedores y nómina, controla aprobaciones, mira tu caja de todos los bancos y concilia, con inteligencia artificial que lee tus facturas, propone conciliaciones y responde tus preguntas, en una sola plataforma conectada a tu banco.</p>
       <div class="hero-actions" style="flex-direction:column;align-items:flex-start;gap:14px">
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="#demo" class="btn-primary">Solicitar demo gratuita</a>
           <a href="#capacidades" class="btn-secondary">Ver servicios →</a>
-        </div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank"
-             style="display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:9px;background:var(--navy);color:#fff;text-decoration:none;font-size:13px;font-weight:600;box-shadow:0 4px 14px rgba(15,76,92,0.25);transition:all 0.2s"
-             onmouseover="this.style.background='#176375'" onmouseout="this.style.background='var(--navy)'">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
-            Acceso empresas
-          </a>
         </div>
       </div>
     </div>
@@ -647,11 +637,15 @@
 
 <div class="trust-bar">
   <div class="trust-bar-inner">
-    <span class="trust-label">Multibanco desde el primer día</span>
+    <div style="display:flex;flex-direction:column;gap:3px;max-width:240px">
+      <span class="trust-label">Multibanco desde el primer día</span>
+      <span style="color:var(--gray-400);font-size:12px;font-weight:400;line-height:1.45">Conecta varios bancos a la vez y opera todas tus cuentas desde una sola plataforma, sin cambiar de sistema.</span>
+    </div>
     <div class="trust-banks">
       <span class="trust-bank">Saldos de todos tus bancos</span>
       <span class="trust-bank">Transferencias TEF, ACH y LBTR</span>
       <span class="trust-bank">Nómina con Previred y TSS</span>
+      <span class="trust-bank">Asistente con inteligencia artificial</span>
       <span class="trust-bank">Doble aprobación</span>
       <span class="trust-bank">Sin custodia de fondos</span>
     </div>
@@ -944,7 +938,6 @@
           </div>
           <div class="hp" aria-hidden="true"><label>Sitio web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
           <button type="submit" class="btn-form">Solicitar cotización →</button>
-          <p class="form-note">Te respondemos en 1 día hábil · Sin compromiso</p>
           <p class="form-error" role="alert">No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos a <a href="mailto:admin@sofecorp.com">admin@sofecorp.com</a>.</p>
         </form>
         <div class="success-msg" id="cotizacionMsg">
