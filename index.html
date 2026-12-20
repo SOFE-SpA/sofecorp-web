@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="SOFE: pagos, nómina, tesorería y cobranzas para la pequeña y mediana empresa en Chile y República Dominicana, en una sola plataforma conectada a tu banco." />
+  <meta name="description" content="SOFE: pagos, cobros, tesorería y nóminas para la pequeña y mediana empresa en Chile y República Dominicana, en una sola plataforma." />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -198,7 +198,7 @@
       display: flex; justify-content: space-between; align-items: center;
       border: 1px solid rgba(36,128,58,0.2); margin-top: 4px;
     }
-    .total-label { color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+    .total-label { color: var(--accent-dark); font-size: 15px; font-weight: 700; }
     .total-value { color: var(--accent-dark); font-size: 17px; font-weight: 800; }
 
     /* ── LOGOS CLIENTES / TRUST BAR ── */
@@ -454,6 +454,7 @@
 
     /* ── FAQ ── */
     .faq { background: white; }
+    .solucion-card p, .serv-desc, .seg-card p { text-align: justify; }
     .faq-list { margin-top: 40px; display: flex; flex-direction: column; gap: 12px; max-width: 780px; }
     .faq-item { border: 1px solid var(--gray-200); border-radius: 12px; overflow: hidden; transition: box-shadow 0.2s; }
     .faq-item:hover { box-shadow: var(--shadow-sm); }
@@ -541,11 +542,11 @@
   <ul class="nav-links">
     <li><a href="#quienes-somos">Quiénes somos</a></li>
     <li><a href="#capacidades">Servicios</a></li>
+    <li><a href="#como-funciona">Para Empresas</a></li>
     <li><a href="#app">App</a></li>
-    <li><a href="#como-funciona">Cómo funciona</a></li>
-    <li><a href="#contratar">Contratar</a></li>
-    <li><a href="#bancos">Para bancos</a></li>
+    <li><a href="#bancos">Para Bancos</a></li>
     <li><a href="#seguridad">Seguridad</a></li>
+    <li><a href="#contratar">Cotizar</a></li>
   </ul>
   <div style="display:flex;gap:8px;align-items:center">
     <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="nav-cta" style="display:flex;align-items:center;gap:6px;font-size:13px;background:var(--blue);box-shadow:0 2px 8px rgba(27,95,168,0.25)" onmouseover="this.style.background='#164e8a'" onmouseout="this.style.background='var(--blue)'">
@@ -562,11 +563,11 @@
 <div class="mobile-menu" id="mobileMenu">
   <a href="#quienes-somos" onclick="closeMobileMenu()">Quiénes somos</a>
   <a href="#capacidades" onclick="closeMobileMenu()">Servicios</a>
+  <a href="#como-funciona" onclick="closeMobileMenu()">Para Empresas</a>
   <a href="#app" onclick="closeMobileMenu()">App</a>
-  <a href="#como-funciona" onclick="closeMobileMenu()">Cómo funciona</a>
-  <a href="#contratar" onclick="closeMobileMenu()">Contratar</a>
-  <a href="#bancos" onclick="closeMobileMenu()">Para bancos</a>
+  <a href="#bancos" onclick="closeMobileMenu()">Para Bancos</a>
   <a href="#seguridad" onclick="closeMobileMenu()">Seguridad</a>
+  <a href="#contratar" onclick="closeMobileMenu()">Cotizar</a>
   <div class="mm-portals">
     <a href="https://app.sofecorp.com/login?portal=cliente" target="_blank" rel="noopener" class="mm-btn mm-btn-demo" style="background:var(--blue)">Acceso Empresas</a>
   </div>
@@ -580,8 +581,8 @@
   <div class="hero-inner">
     <div>
       <div class="hero-badge">Chile · República Dominicana</div>
-      <h1>Pagos, nómina y tesorería de tu empresa desde <em>un solo lugar</em></h1>
-      <p class="hero-sub">Paga a proveedores y nómina, controla aprobaciones, mira tu caja de todos los bancos y concilia, con inteligencia artificial que lee tus facturas, propone conciliaciones y responde tus preguntas, en una sola plataforma conectada a tu banco.</p>
+      <h1>Pagos, cobros y tesorería de tu empresa desde <em>un solo lugar</em></h1>
+      <p class="hero-sub">Paga a proveedores y nóminas, controla aprobaciones, mira el saldo consolidado de todos tus bancos y concilia, con SOFI, el asistente con IA que lee tus facturas, propone conciliaciones y responde tus preguntas, en una sola plataforma.</p>
       <div class="hero-actions" style="flex-direction:column;align-items:flex-start;gap:14px">
         <div style="display:flex;gap:12px;flex-wrap:wrap">
           <a href="#demo" class="btn-primary">Solicitar demo gratuita</a>
@@ -596,7 +597,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-label">Posición neta hoy</div>
+          <div class="kpi-label">Saldo consolidado</div>
           <div class="kpi-value green">$ 425 M</div>
           <div class="kpi-delta">↑ +8.3% vs. ayer</div>
         </div>
@@ -606,12 +607,12 @@
           <div class="kpi-delta" style="color:var(--orange)">↗ 12 instrucciones</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Por cobrar (7d)</div>
+          <div class="kpi-label">Por cobrar (próx. 7 días)</div>
           <div class="kpi-value">$ 89 M</div>
           <div class="kpi-delta">3 facturas próximas</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Nómina próxima</div>
+          <div class="kpi-label">Próximo pago masivo</div>
           <div class="kpi-value">$ 32 M</div>
           <div class="kpi-delta">Vence en 5 días</div>
         </div>
@@ -619,19 +620,19 @@
       <div class="bank-section-label">Saldos por banco</div>
       <div class="bank-row">
         <div class="bank-name-wrap"><div class="bank-dot"></div><span class="bank-name">Banco principal</span></div>
-        <span class="bank-balance">$ 245.000.000</span>
+        <span class="bank-balance">$ 245.312.450</span>
       </div>
       <div class="bank-row">
         <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--blue)"></div><span class="bank-name">Banco 2</span></div>
-        <span class="bank-balance">$ 118.000.000</span>
+        <span class="bank-balance">$ 118.646.200</span>
       </div>
       <div class="bank-row">
         <div class="bank-name-wrap"><div class="bank-dot" style="background:var(--orange)"></div><span class="bank-name">Banco 3</span></div>
-        <span class="bank-balance">$ 61.000.000</span>
+        <span class="bank-balance">$ 61.001.000</span>
       </div>
       <div class="total-row">
         <span class="total-label">Total consolidado</span>
-        <span class="total-value">$ 424.000.000</span>
+        <span class="total-value">$ 424.959.650</span>
       </div>
     </div>
   </div>
@@ -646,8 +647,8 @@
     <div class="trust-banks">
       <span class="trust-bank">Saldos de todos tus bancos</span>
       <span class="trust-bank">Transferencias TEF, ACH y LBTR</span>
-      <span class="trust-bank">Nómina con Previred y TSS</span>
-      <span class="trust-bank">Asistente con inteligencia artificial</span>
+      <span class="trust-bank">Pago de nóminas y proveedores</span>
+      <span class="trust-bank">SOFI, asistente con IA</span>
       <span class="trust-bank">Doble aprobación</span>
       <span class="trust-bank">Sin custodia de fondos</span>
     </div>
@@ -690,7 +691,7 @@
   <div class="section-inner">
     <div class="section-tag">Quiénes somos</div>
     <h2>Tecnología financiera para la pequeña y mediana empresa</h2>
-    <p class="section-sub">SOFE es una empresa chilena de tecnología financiera para la pequeña y mediana empresa. Opera en Chile y en República Dominicana, y ordena pagos, nómina, tesorería y cobranzas entre tu empresa y tus bancos, sin intermediar fondos.</p>
+    <p class="section-sub">SOFE es una empresa chilena de tecnología financiera para la pequeña y mediana empresa. Opera en Chile y en República Dominicana, y gestiona pagos, nóminas, tesorería y cobranzas entre tu empresa y tus bancos, sin intermediar fondos.</p>
     <div class="quienes-grid">
       <div class="quienes-card">
         <div class="quienes-icon">🎯</div>
@@ -700,7 +701,7 @@
       <div class="quienes-card">
         <div class="quienes-icon">🔗</div>
         <h3>Cómo operamos</h3>
-        <p>Somos un proveedor de tecnología. Nunca custodiamos fondos: preparamos, aprobamos y enviamos instrucciones a tu banco, con trazabilidad y control en cada operación. El banco ejecuta y custodia.</p>
+        <p>Somos un proveedor de tecnología. Nunca custodiamos fondos: te ayudamos a preparar, aprobar y enviar instrucciones a tu banco, con trazabilidad y control en cada operación. El banco ejecuta y custodia.</p>
       </div>
       <div class="quienes-card">
         <div class="quienes-icon">🌎</div>
@@ -723,7 +724,7 @@
   <div class="section-inner">
     <div class="section-tag">Servicios SOFE</div>
     <h2>Tres módulos. Un solo portal.</h2>
-    <p class="section-sub">Pagos, Tesorería y Cobranzas integrados en una plataforma unificada, conectada a tus bancos y adaptada a los procesos de tu empresa. Un solo ingreso para todas las empresas de tu grupo y app móvil (disponible próximamente).</p>
+    <p class="section-sub">Pagos, Tesorería y Cobranzas integrados en una plataforma unificada, adaptada a los procesos de tu empresa. Un solo ingreso para todas las empresas de tu grupo y app móvil (versión Beta).</p>
     <div class="servicios-grid">
       <div class="serv-card">
         <div class="serv-header">
@@ -733,7 +734,7 @@
         <p class="serv-desc">Ejecuta pagos únicos, masivos y nómina desde un solo panel. Flujo Maker/Checker integrado, validaciones en tiempo real y confirmación bancaria automática.</p>
         <ul class="serv-list">
           <li>Pagos únicos y masivos a proveedores</li>
-          <li>Nómina con cálculo según el país y archivo Previred en Chile</li>
+          <li>Cálculo y pago de nóminas por país, con archivo Previred en Chile</li>
           <li>Carga desde tu ERP o archivo (CSV, Excel)</li>
           <li>Firmas por monto y nivel de aprobador, con doble control (Maker/Checker)</li>
           <li>Retenciones: honorarios en Chile; ITBIS e ISR en República Dominicana</li>
@@ -741,14 +742,13 @@
           <li>Directorio de beneficiarios verificados (RUT o RNC)</li>
           <li>Historial y trazabilidad completa por instrucción</li>
         </ul>
-        <span class="serv-tag">Disponible</span>
       </div>
       <div class="serv-card">
         <div class="serv-header">
           <div class="serv-badge tesorer">🏦</div>
           <h3>Tesorería</h3>
         </div>
-        <p class="serv-desc">Visibilidad total de la posición de caja multi-banco. Conciliación automática, agenda de compromisos futuros y proyección de flujo de efectivo.</p>
+        <p class="serv-desc">Visibilidad total de la posición de caja (saldos en tus bancos) multibanco. Conciliación automática, agenda de compromisos futuros y proyección de flujo de efectivo.</p>
         <ul class="serv-list">
           <li>Saldos consolidados de todos tus bancos</li>
           <li>Conciliación bancaria automática con el estado de cuenta</li>
@@ -759,7 +759,6 @@
           <li>Feriados bancarios de cada país</li>
           <li>Reportes de tesorería en Excel y PDF</li>
         </ul>
-        <span class="serv-tag">Disponible</span>
       </div>
       <div class="serv-card">
         <div class="serv-header">
@@ -773,10 +772,9 @@
           <li>Facturas con documento SII o NCF</li>
           <li>Recordatorios automáticos antes del vencimiento</li>
           <li>Seguimiento de estado: emitido, visto, pagado</li>
-          <li>Cartera vencida y aging de cuentas por cobrar</li>
+          <li>Cartera vencida y antigüedad (aging) de cuentas por cobrar</li>
           <li>Reportes de cobranzas y tasa de cobro efectivo</li>
         </ul>
-        <span class="serv-tag">Disponible</span>
       </div>
     </div>
   </div>
@@ -788,12 +786,12 @@
     <div style="flex:1 1 380px;min-width:300px">
       <div style="display:inline-block;background:rgba(255,255,255,0.14);color:#fff;font-size:12px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:18px">App móvil</div>
       <h2 style="color:#fff;font-size:34px;line-height:1.15;margin:0 0 16px">SOFE en tu teléfono</h2>
-      <p style="font-size:17px;line-height:1.7;color:#D7E6EA;max-width:520px;margin:0 0 26px">Lleva el control de tu empresa en el bolsillo: aprueba pagos, mira tu caja y deja que la inteligencia artificial haga el trabajo pesado, estés donde estés.</p>
+      <p style="font-size:17px;line-height:1.7;color:#D7E6EA;max-width:520px;margin:0 0 26px">Lleva el control de tu empresa en el bolsillo: aprueba pagos, mira tus saldos y deja que SOFI, el asistente con IA de SOFE, haga el trabajo pesado, estés donde estés.</p>
       <ul style="list-style:none;padding:0;margin:0 0 30px;display:grid;gap:13px">
-        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Aprueba pagos y firmas</strong> con un toque, con doble aprobación.</span></li>
-        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Fotografía una factura</strong> y la inteligencia artificial la lee y la deja lista para registrar.</span></li>
-        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Pregúntale a SOFE</strong> por tus saldos, vencimientos y pagos, en lenguaje natural.</span></li>
-        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Mira tu caja consolidada</strong> de todos tus bancos en tiempo real.</span></li>
+        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Aprueba pagos</strong> con un toque, con doble aprobación.</span></li>
+        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Fotografía una factura</strong> y SOFI la lee y la deja lista para registrar.</span></li>
+        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Pregúntale a SOFI</strong> por tus saldos, vencimientos y pagos, en lenguaje natural.</span></li>
+        <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Mira el saldo consolidado</strong> de todos tus bancos.</span></li>
         <li style="display:flex;gap:11px;align-items:flex-start"><span style="color:#8FE3C4;flex-shrink:0;font-weight:700">✓</span><span style="color:#EAF3F2;font-size:15px;line-height:1.5"><strong style="color:#fff;font-weight:600">Recibe avisos</strong> de pagos por aprobar y vencimientos próximos.</span></li>
       </ul>
       <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
@@ -812,11 +810,11 @@
             <div style="background:#fff;border-radius:14px;padding:14px;box-shadow:0 2px 8px rgba(15,76,92,0.08)">
               <div style="font-size:11px;color:#5B6575;text-transform:uppercase;letter-spacing:0.4px">Caja consolidada</div>
               <div style="font-size:23px;font-weight:700;color:#0F4C5C;margin-top:4px">$ 424 M</div>
-              <div style="font-size:11px;color:#24803A;margin-top:2px">3 bancos conectados</div>
+              <div style="font-size:11px;color:#24803A;margin-top:2px">3 bancos</div>
             </div>
             <div style="background:#EEF4FB;border:1px solid #D7E6F5;border-radius:14px;padding:13px;display:flex;gap:11px;align-items:center">
               <div style="width:36px;height:36px;border-radius:10px;background:#1B5FA8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px">📷</div>
-              <div><div style="font-size:13px;font-weight:600;color:#0F4C5C">Fotografiar factura</div><div style="font-size:11px;color:#5B6575">La IA la lee por ti</div></div>
+              <div><div style="font-size:13px;font-weight:600;color:#0F4C5C">Fotografiar factura</div><div style="font-size:11px;color:#5B6575">SOFI la lee por ti</div></div>
             </div>
             <div style="background:#fff;border-radius:14px;padding:13px;box-shadow:0 2px 8px rgba(15,76,92,0.08)">
               <div style="font-size:11px;color:#5B6575">Por aprobar</div>
@@ -826,7 +824,7 @@
               </div>
             </div>
             <div style="background:#fff;border-radius:14px;padding:13px;box-shadow:0 2px 8px rgba(15,76,92,0.08)">
-              <div style="font-size:12px;color:#5B6575;margin-bottom:6px">Pregúntale a SOFE</div>
+              <div style="font-size:12px;color:#5B6575;margin-bottom:6px">Pregúntale a SOFI</div>
               <div style="font-size:12px;color:#1B2430;background:#F4F6F9;border-radius:9px;padding:9px 11px">“¿Qué facturas vencen esta semana?”</div>
             </div>
           </div>
@@ -839,9 +837,9 @@
 <!-- ── CÓMO FUNCIONA ── -->
 <section class="como" id="como-funciona">
   <div class="section-inner">
-    <div class="section-tag green">Cómo funciona</div>
+    <div class="section-tag green">Para Empresas</div>
     <h2>Simple para ti. Potente por dentro.</h2>
-    <p class="section-sub">SOFE se ubica entre tu empresa y tus bancos y ordena cada instrucción de forma segura y trazable.</p>
+    <p class="section-sub">SOFE se ubica entre tu empresa y tus bancos y gestiona cada instrucción de forma segura y trazable.</p>
     <div class="pasos">
       <div class="paso">
         <div class="paso-num">1</div>
@@ -907,9 +905,9 @@
   <div class="section-inner">
     <div class="contratar-inner">
       <div>
-        <div class="section-tag green">Contratar</div>
-        <h2>Elige tu plan y empieza en días</h2>
-        <p class="section-sub">Sin implementaciones interminables. Elige los módulos que necesitas y empieza con tu banco actual.</p>
+        <div class="section-tag green">Cotizar</div>
+        <h2>Elige tus módulos y cotiza</h2>
+        <p class="section-sub">Sin implementaciones interminables. Elige los módulos que necesitas; funciona con los bancos que ya usas.</p>
         <div class="planes-grid">
           <div class="plan-card">
             <div class="plan-hdr">
@@ -1009,7 +1007,7 @@
   <div class="section-inner">
     <div class="bancos-inner">
       <div>
-        <div class="section-tag">Para bancos</div>
+        <div class="section-tag">Para Bancos</div>
         <h2>Amplía tu oferta empresarial sin construir la plataforma</h2>
         <p class="section-sub">SOFE no compite con tu banco: te ayuda a llegar a más empresas con una propuesta que hoy no tienes.</p>
         <div class="bancos-features">
@@ -1017,7 +1015,7 @@
             <div class="banco-feat-icon">🏢</div>
             <div>
               <h4>Nuevos clientes empresa</h4>
-              <p>Empresas que hoy no bancan contigo porque necesitan capacidades que aún no ofreces.</p>
+              <p>Empresas que hoy no te eligen porque necesitan capacidades que aún no ofreces.</p>
             </div>
           </div>
           <div class="banco-feat">
@@ -1056,14 +1054,14 @@
         </div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
-          <span class="bv-text">Posicionamiento anticipado para SGPI y open banking</span>
+          <span class="bv-text">Posicionamiento anticipado para SGPI y Open Banking (camino a un modelo BaaS)</span>
         </div>
         <div class="bv-item">
           <div class="bv-check">✓</div>
           <span class="bv-text">Modelo comercial acordado con cada banco</span>
         </div>
         <div class="bv-cta">
-          <a href="#demo" class="btn-primary" style="font-size:14px;padding:11px 24px;">Hablar con el equipo SOFE →</a>
+          <a href="#contratar" class="btn-primary" style="font-size:14px;padding:11px 24px;">Contáctanos →</a>
         </div>
       </div>
     </div>
@@ -1074,8 +1072,8 @@
 <section class="seguridad" id="seguridad">
   <div class="section-inner">
     <div class="section-tag">Seguridad y cumplimiento</div>
-    <h2>Construido para el sistema financiero</h2>
-    <p class="section-sub">La seguridad está en el diseño de SOFE desde el primer día.</p>
+    <h2>Seguridad diseñada desde el día uno</h2>
+    <p class="section-sub">En SOFE, la protección de tus datos financieros no es un añadido: es la base sobre la que construimos cada función.</p>
     <div class="seguridad-grid">
       <div class="seg-card">
         <div class="seg-icon">🔒</div>
@@ -1118,10 +1116,10 @@
       <div class="demo-left">
         <div class="section-tag green">Solicitar demo</div>
         <h2>Ve SOFE en acción</h2>
-        <p class="section-sub">Una sesión de 30 minutos, sin compromiso. Te mostramos cómo SOFE ordena los procesos financieros de tu empresa.</p>
+        <p class="section-sub">Una sesión de 30 minutos, sin compromiso. Te mostramos cómo SOFE gestiona los procesos financieros de tu empresa.</p>
         <div class="demo-trust">
-          <div class="trust-item"><div class="trust-icon">✓</div>Incorporación guiada, en pocos días</div>
-          <div class="trust-item"><div class="trust-icon">✓</div>Operas con tu banco actual</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>Incorporación guiada: te acompañamos en la puesta en marcha</div>
+          <div class="trust-item"><div class="trust-icon">✓</div>No tienes que cambiar de banco</div>
           <div class="trust-item"><div class="trust-icon">✓</div>Soporte en español</div>
           <div class="trust-item"><div class="trust-icon">✓</div>Precio según el volumen de tu empresa</div>
         </div>
@@ -1211,14 +1209,14 @@
           ¿Necesito cambiar de banco para usar SOFE?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">No. SOFE trabaja con los bancos que ya usas: consulta los saldos de todos y prepara los pagos para que tu banco los ejecute. No tienes que abrir cuentas nuevas.</div>
+        <div class="faq-a">No. SOFE trabaja con los bancos que ya usas: consolida los saldos de todos y prepara los pagos para que tu banco los ejecute. No tienes que abrir cuentas nuevas.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
           ¿Cuánto tarda el onboarding?
           <span class="faq-icon">+</span>
         </div>
-        <div class="faq-a">La incorporación incluye la configuración de la empresa, la conexión con tus bancos y la capacitación del equipo. Te acompañamos durante todo el proceso.</div>
+        <div class="faq-a">La incorporación —configuración de la empresa, carga de tus cuentas y capacitación del equipo— suele tomar entre 1 y 2 semanas, según el tamaño de la empresa. Te acompañamos durante todo el proceso.</div>
       </div>
       <div class="faq-item">
         <div class="faq-q" onclick="toggleFaq(this)">
@@ -1269,9 +1267,9 @@
     <div class="footer-col">
       <div class="footer-col-title">Empresa</div>
       <a href="#quienes-somos">Quiénes somos</a>
-      <a href="#bancos">Para bancos</a>
+      <a href="#bancos">Para Bancos</a>
       <a href="#seguridad">Seguridad</a>
-      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#como-funciona">Para Empresas</a>
     </div>
     <div class="footer-col">
       <div class="footer-col-title">Acceso directo</div>
